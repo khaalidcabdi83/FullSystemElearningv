@@ -1,0 +1,11 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP:Authorization} ^(.*)
+    RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
+
+    # Route /AQoonL_LEarning/api/* directly to the PHP REST API front controller
+    RewriteRule ^api(/.*)?$ backend/public/index.php [QSA,L]
+
+    # Serve uploaded media from backend/public/uploads/*
+    RewriteRule ^uploads/(.*)$ backend/public/uploads/$1 [L]
+</IfModule>

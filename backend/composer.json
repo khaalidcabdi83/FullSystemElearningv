@@ -1,0 +1,17 @@
+{
+  "name": "aqoonlearn/backend",
+  "description": "AQOONLEARN Enterprise LMS REST API Backend in PHP 8.2+",
+  "type": "project",
+  "require": {
+    "php": ">=8.2",
+    "ext-pdo": "*",
+    "ext-pdo_mysql": "*",
+    "ext-json": "*",
+    "ext-fileinfo": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/"
+    }
+  }
+}
